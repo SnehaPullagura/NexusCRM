@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: nexuscrm_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nexuscrm}
+      POSTGRES_USER: ${POSTGRES_USER:-nexuscrm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexuscrm_secure_password_2026}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexuscrm} -d ${POSTGRES_DB:-nexuscrm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nexuscrm_network
+
+  # 2. Redis Caching & Event Bus Broker
+  redis:
+    image: redis:7-alpine
+    container_name: nexuscrm_redis
+    restart: always
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-nexuscrm_redis_secret}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-nexuscrm_redis_secret}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nexuscrm_network
+
+  # 3. FastAPI Modular Monolith Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nexuscrm_backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-nexuscrm}:${POSTGRES_PASSWORD:-nexuscrm_secure_password_2026}@postgres:5432/${POSTGRES_DB:-nexuscrm}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-nexuscrm_redis_secret}@redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-nexuscrm_super_secret_jwt_key_2026_enterprise}
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      REFRESH_TOKEN_EXPIRE_DAYS: 30
+      CORS_ORIGINS: '["http://localhost", "http://localhost:80", "http://localhost:3000"]'
+    ports:
+      - "8000:8000"
+    networks:
+      - nexuscrm_network
+
+  # 4. React 18 + Vite Production Frontend with Nginx Reverse Proxy
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nexuscrm_frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - nexuscrm_network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  nexuscrm_network:
+    driver: bridge
