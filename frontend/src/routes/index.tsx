@@ -14,6 +14,8 @@ import { OpportunityListPage } from '../features/opportunities/OpportunityListPa
 import { PipelineSettingsPage } from '../features/pipelines/PipelineSettingsPage';
 import { TaskListPage } from '../features/tasks/TaskListPage';
 import { CommunicationHubPage } from '../features/communications/CommunicationHubPage';
+import { QuoteListPage } from '../features/quotes/QuoteListPage';
+import { InvoiceListPage } from '../features/invoices/InvoiceListPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -87,34 +89,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'quotes',
-        element: (
-          <PhasePlaceholder
-            moduleName="Quotes & Pricing"
-            phaseNumber={10}
-            description="Multi-line item quote generation, discount calculations, tax rules, quote acceptance lifecycle, and PDF generation."
-            deliverables={[
-              'Product line item selection',
-              'Automatic subtotal, tax, and discount calculation',
-              'Quote status lifecycle (Draft, Sent, Accepted)',
-              'PDF document rendering',
-            ]}
-          />
-        ),
+        element: <QuoteListPage />,
       },
       {
         path: 'invoices',
-        element: (
-          <PhasePlaceholder
-            moduleName="Invoices & Billing"
-            phaseNumber={10}
-            description="Generate customer invoices from won deals or quotes, track payment statuses, and maintain financial billing records."
-            deliverables={[
-              'Invoice generation and line-item billing',
-              'Payment status tracking',
-              'Financial audit logs',
-            ]}
-          />
-        ),
+        element: <InvoiceListPage />,
       },
       {
         path: 'calendar',

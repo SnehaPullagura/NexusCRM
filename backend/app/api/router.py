@@ -11,10 +11,13 @@ from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.customers.router import router as customers_router
 from app.modules.identity.router import router as identity_router
+from app.modules.invoices.router import router as invoices_router
 from app.modules.leads.router import router as leads_router
 from app.modules.opportunities.router import router as opportunities_router
 from app.modules.organizations.router import router as organizations_router
 from app.modules.pipelines.router import router as pipelines_router
+from app.modules.products.router import router as products_router
+from app.modules.quotes.router import router as quotes_router
 from app.modules.tasks.router import router as tasks_router
 from app.shared.schemas import APIResponse
 
@@ -32,6 +35,9 @@ api_router.include_router(pipelines_router)
 api_router.include_router(opportunities_router)
 api_router.include_router(tasks_router)
 api_router.include_router(communications_router)
+api_router.include_router(products_router)
+api_router.include_router(quotes_router)
+api_router.include_router(invoices_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -92,9 +98,9 @@ async def list_modules_status():
         "10_tasks": {"status": "active", "name": "Tasks & Follow-ups"},
         "11_follow_ups": {"status": "active", "name": "Reminders & Alerts"},
         "12_communications": {"status": "active", "name": "Communication Hub & Templates"},
-        "13_products": {"status": "ready_for_phase_10", "name": "Product Catalog"},
-        "14_quotes": {"status": "ready_for_phase_10", "name": "Quotes & Pricing"},
-        "15_invoices": {"status": "ready_for_phase_10", "name": "Invoices & Billing"},
+        "13_products": {"status": "active", "name": "Product Catalog & Price Books"},
+        "14_quotes": {"status": "active", "name": "CPQ Quotes & Pricing"},
+        "15_invoices": {"status": "active", "name": "Invoices & Billing"},
         "16_notifications": {"status": "ready_for_phase_12", "name": "Notification Engine"},
         "17_calendar": {"status": "ready_for_phase_12", "name": "Calendar & Scheduling"},
         "18_customer_journey": {"status": "ready_for_phase_11", "name": "Customer Journey Engine"},
