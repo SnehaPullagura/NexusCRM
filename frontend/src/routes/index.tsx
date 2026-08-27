@@ -19,6 +19,7 @@ import { InvoiceListPage } from '../features/invoices/InvoiceListPage';
 import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { AnalyticsDashboardPage } from '../features/analytics/AnalyticsDashboardPage';
+import { AIDecisionHubPage } from '../features/ai/AIDecisionHubPage';
 import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
 import { SearchPage } from '../features/search/SearchPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
@@ -114,19 +115,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'ai-insights',
-        element: (
-          <PhasePlaceholder
-            moduleName="AI Decision Support & Intelligence Hub"
-            phaseNumber={16}
-            description="Embedded scikit-learn models for lead scoring, customer segmentation, churn risk prediction, and next-best actions."
-            deliverables={[
-              'scikit-learn ML model registry and pipelines',
-              'Predictive lead scoring & conversion probability',
-              'K-Means customer behavioral segmentation',
-              'Next-best-action recommendation engine',
-            ]}
-          />
-        ),
+        element: <AIDecisionHubPage />,
       },
       {
         path: 'search',

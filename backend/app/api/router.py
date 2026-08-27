@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, status
 from app.core.config import settings
 from app.core.database import check_db_connection
 from app.modules.activities.router import router as activities_router
+from app.modules.ai_ml.router import router as ai_ml_router
 from app.modules.analytics.router import router as analytics_router
 from app.modules.calendar.router import router as calendar_router
 from app.modules.communications.router import router as communications_router
@@ -50,6 +51,7 @@ api_router.include_router(notifications_router)
 api_router.include_router(analytics_router)
 api_router.include_router(data_pipeline_router)
 api_router.include_router(search_router)
+api_router.include_router(ai_ml_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -120,7 +122,7 @@ async def list_modules_status():
         "20_reporting": {"status": "active", "name": "Executive Reporting & CSV/JSON Export Engine"},
         "21_data_pipeline": {"status": "active", "name": "Bulk Data Ingestion & Webhook Pipeline"},
         "22_search": {"status": "active", "name": "Unified Global Search Engine & Command Palette"},
-        "23_ai_ml": {"status": "ready_for_phase_16", "name": "AI & ML Intelligence Platform"},
+        "23_ai_ml": {"status": "active", "name": "AI Decision Support & Predictive ML Platform"},
         "24_audit": {"status": "ready_for_phase_20", "name": "Audit Logging"},
         "25_settings": {"status": "active", "name": "Core Settings & Infrastructure"},
     }
