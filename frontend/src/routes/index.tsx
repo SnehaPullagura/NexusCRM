@@ -9,6 +9,9 @@ import { CustomerListPage } from '../features/customers/CustomerListPage';
 import { CustomerDetailPage } from '../features/customers/CustomerDetailPage';
 import { ContactListPage } from '../features/contacts/ContactListPage';
 import { ActivityFeedPage } from '../features/activities/ActivityFeedPage';
+import { LeadListPage } from '../features/leads/LeadListPage';
+import { OpportunityListPage } from '../features/opportunities/OpportunityListPage';
+import { PipelineSettingsPage } from '../features/pipelines/PipelineSettingsPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -62,49 +65,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'leads',
-        element: (
-          <PhasePlaceholder
-            moduleName="Lead Lifecycle & Qualification"
-            phaseNumber={6}
-            description="Manage inbound leads, automatic scoring, qualification stages, and conversion into customers."
-            deliverables={[
-              'Lead CRUD and filtering',
-              'Automated lead status transitions',
-              'Lead conversion into Customer + Contact + Deal',
-              'AI Lead scoring readiness',
-            ]}
-          />
-        ),
+        element: <LeadListPage />,
       },
       {
         path: 'opportunities',
-        element: (
-          <PhasePlaceholder
-            moduleName="Opportunity Tracking"
-            phaseNumber={7}
-            description="Track deals, expected revenue values, closing dates, win probabilities, and sales stage progressions."
-            deliverables={[
-              'Opportunity CRUD with probability calculations',
-              'Win/Loss reason tracking',
-              'Weighted revenue pipeline estimations',
-            ]}
-          />
-        ),
+        element: <OpportunityListPage />,
       },
       {
         path: 'pipelines',
-        element: (
-          <PhasePlaceholder
-            moduleName="Sales Pipelines & Kanban"
-            phaseNumber={7}
-            description="Configurable multi-pipeline stages with drag-and-drop Kanban view, stage conversion probabilities, and velocity metrics."
-            deliverables={[
-              'Custom sales pipeline configurations',
-              'Interactive Kanban board with deal cards',
-              'Drag-and-drop deal stage transitions',
-            ]}
-          />
-        ),
+        element: <PipelineSettingsPage />,
       },
       {
         path: 'tasks',

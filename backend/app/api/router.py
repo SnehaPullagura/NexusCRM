@@ -10,7 +10,10 @@ from app.modules.activities.router import router as activities_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.customers.router import router as customers_router
 from app.modules.identity.router import router as identity_router
+from app.modules.leads.router import router as leads_router
+from app.modules.opportunities.router import router as opportunities_router
 from app.modules.organizations.router import router as organizations_router
+from app.modules.pipelines.router import router as pipelines_router
 from app.shared.schemas import APIResponse
 
 api_router = APIRouter()
@@ -22,6 +25,9 @@ api_router.include_router(organizations_router)
 api_router.include_router(customers_router)
 api_router.include_router(contacts_router)
 api_router.include_router(activities_router)
+api_router.include_router(leads_router)
+api_router.include_router(pipelines_router)
+api_router.include_router(opportunities_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -76,9 +82,9 @@ async def list_modules_status():
         "04_customers": {"status": "active", "name": "Customers & Accounts"},
         "05_contacts": {"status": "active", "name": "Contacts Directory"},
         "06_activities": {"status": "active", "name": "Unified Activity Engine"},
-        "07_leads": {"status": "ready_for_phase_6", "name": "Lead Management"},
-        "08_opportunities": {"status": "ready_for_phase_7", "name": "Opportunities & Pipelines"},
-        "09_sales_pipelines": {"status": "ready_for_phase_7", "name": "Pipeline Stages"},
+        "07_leads": {"status": "active", "name": "Lead Management & Qualification"},
+        "08_opportunities": {"status": "active", "name": "Opportunities & Deals"},
+        "09_sales_pipelines": {"status": "active", "name": "Pipeline Stages & Kanban"},
         "10_tasks": {"status": "ready_for_phase_8", "name": "Tasks & Follow-ups"},
         "11_follow_ups": {"status": "ready_for_phase_8", "name": "Reminders"},
         "12_communications": {"status": "ready_for_phase_9", "name": "Communication Hub"},
