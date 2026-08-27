@@ -309,7 +309,7 @@ export const IntegrationsDirectoryPage: React.FC = () => {
                 <input
                   type="password"
                   required
-                  placeholder="e.g. sk_live_... or https://hooks.slack.com/services/..."
+                  placeholder="Enter token or webhook URL..."
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-brand-500"

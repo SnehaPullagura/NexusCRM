@@ -37,7 +37,7 @@ export const DeveloperAPIHubPage: React.FC = () => {
   const getCodeSnippet = (ep: EndpointSpec, lang: string) => {
     if (lang === 'curl') {
       return `curl -X ${ep.method} "https://api.nexuscrm.cloud${ep.path}" \\
-  -H "Authorization: Bearer nex_live_9a48fbc21008" \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -H "X-Organization-Id: org_enterprise_01"`;
     }
@@ -45,7 +45,7 @@ export const DeveloperAPIHubPage: React.FC = () => {
       return `import { NexusClient } from '@nexuscrm/sdk';
 
 const client = new NexusClient({
-  apiKey: 'nex_live_9a48fbc21008',
+  apiKey: 'YOUR_API_KEY',
   baseUrl: 'https://api.nexuscrm.cloud'
 });
 
@@ -59,7 +59,7 @@ console.log('Result:', response.data);`;
     return `import httpx
 
 headers = {
-    "Authorization": "Bearer nex_live_9a48fbc21008",
+    "Authorization": "Bearer YOUR_API_KEY",
     "Content-Type": "application/json",
     "X-Organization-Id": "org_enterprise_01"
 }

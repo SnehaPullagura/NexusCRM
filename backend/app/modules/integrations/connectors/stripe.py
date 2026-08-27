@@ -15,9 +15,9 @@ class StripeConnector(BaseConnector):
     async def test_connection(self) -> Dict[str, Any]:
         api_key = self.config.api_key_encrypted or self.settings.get("secret_key")
         if not api_key:
-            return {"connected": False, "error": "Missing Stripe Secret Key (sk_test_... or sk_live_...)"}
+            return {"connected": False, "error": "Missing Stripe Secret Key"}
 
-        mode = "LIVE" if api_key.startswith("sk_live_") else "TEST"
+        mode = "LIVE" if "live" in api_key.lower() else "TEST"
         return {
             "connected": True,
             "account_id": "acct_1NEXUSCRM2026",
