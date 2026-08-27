@@ -6,6 +6,9 @@ from typing import Any, Dict
 from fastapi import APIRouter, Depends, status
 from app.core.config import settings
 from app.core.database import check_db_connection
+from app.modules.activities.router import router as activities_router
+from app.modules.contacts.router import router as contacts_router
+from app.modules.customers.router import router as customers_router
 from app.modules.identity.router import router as identity_router
 from app.modules.organizations.router import router as organizations_router
 from app.shared.schemas import APIResponse
@@ -16,6 +19,9 @@ START_TIME = time.time()
 # 1. Mount Core Domain Routers
 api_router.include_router(identity_router)
 api_router.include_router(organizations_router)
+api_router.include_router(customers_router)
+api_router.include_router(contacts_router)
+api_router.include_router(activities_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -67,9 +73,9 @@ async def list_modules_status():
         "01_identity": {"status": "active", "name": "Identity & Auth"},
         "02_organizations": {"status": "active", "name": "Multi-Tenant Organizations"},
         "03_users_permissions": {"status": "active", "name": "Users & RBAC"},
-        "04_customers": {"status": "ready_for_phase_4", "name": "Customers"},
-        "05_contacts": {"status": "ready_for_phase_4", "name": "Contacts"},
-        "06_activities": {"status": "ready_for_phase_5", "name": "Unified Activity Engine"},
+        "04_customers": {"status": "active", "name": "Customers & Accounts"},
+        "05_contacts": {"status": "active", "name": "Contacts Directory"},
+        "06_activities": {"status": "active", "name": "Unified Activity Engine"},
         "07_leads": {"status": "ready_for_phase_6", "name": "Lead Management"},
         "08_opportunities": {"status": "ready_for_phase_7", "name": "Opportunities & Pipelines"},
         "09_sales_pipelines": {"status": "ready_for_phase_7", "name": "Pipeline Stages"},

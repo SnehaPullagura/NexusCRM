@@ -5,6 +5,10 @@ import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ProfilePage } from '../features/profile/ProfilePage';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { CustomerListPage } from '../features/customers/CustomerListPage';
+import { CustomerDetailPage } from '../features/customers/CustomerDetailPage';
+import { ContactListPage } from '../features/contacts/ContactListPage';
+import { ActivityFeedPage } from '../features/activities/ActivityFeedPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -41,6 +45,22 @@ export const router = createBrowserRouter([
         element: <SettingsPage />,
       },
       {
+        path: 'customers',
+        element: <CustomerListPage />,
+      },
+      {
+        path: 'customers/:id',
+        element: <CustomerDetailPage />,
+      },
+      {
+        path: 'contacts',
+        element: <ContactListPage />,
+      },
+      {
+        path: 'activities',
+        element: <ActivityFeedPage />,
+      },
+      {
         path: 'leads',
         element: (
           <PhasePlaceholder
@@ -52,37 +72,6 @@ export const router = createBrowserRouter([
               'Automated lead status transitions',
               'Lead conversion into Customer + Contact + Deal',
               'AI Lead scoring readiness',
-            ]}
-          />
-        ),
-      },
-      {
-        path: 'customers',
-        element: (
-          <PhasePlaceholder
-            moduleName="Customer Relationship Directory"
-            phaseNumber={4}
-            description="Centralized customer account records, segmentations, contact associations, and account 360 views."
-            deliverables={[
-              'Customer account profile & custom fields',
-              'Multi-contact relationships',
-              'Health score display',
-              'Revenue tracking & history',
-            ]}
-          />
-        ),
-      },
-      {
-        path: 'contacts',
-        element: (
-          <PhasePlaceholder
-            moduleName="Contact Directory"
-            phaseNumber={4}
-            description="Individual contacts associated with customer accounts, job titles, communication channels, and decision-maker tagging."
-            deliverables={[
-              'Contact CRUD with customer association',
-              'Primary and decision-maker tags',
-              'Direct email/phone logging triggers',
             ]}
           />
         ),
@@ -113,21 +102,6 @@ export const router = createBrowserRouter([
               'Custom sales pipeline configurations',
               'Interactive Kanban board with deal cards',
               'Drag-and-drop deal stage transitions',
-            ]}
-          />
-        ),
-      },
-      {
-        path: 'activities',
-        element: (
-          <PhasePlaceholder
-            moduleName="Unified Activity Engine"
-            phaseNumber={5}
-            description="Shared polymorphic activity stream for recording calls, emails, meetings, demos, notes, and status updates."
-            deliverables={[
-              'Polymorphic activity model & API',
-              'Chronological customer activity feed',
-              'Activity logging modals and filters',
             ]}
           />
         ),

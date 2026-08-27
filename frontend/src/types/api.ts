@@ -1,3 +1,11 @@
+export interface PaginationParams {
+  page?: number;
+  page_size?: number;
+  search?: string;
+  sort_by?: string;
+  sort_order?: 'asc' | 'desc';
+}
+
 export interface PaginationMeta {
   page: number;
   page_size: number;

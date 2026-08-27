@@ -29,6 +29,10 @@ class BaseRepository(Generic[ModelType]):
         result = await self.session.execute(query)
         return result.scalar_one_or_none()
 
+    async def get_by_id_scoped(self, id: str, organization_id: str) -> Optional[ModelType]:
+        """Alias for get_by_id with required organization_id."""
+        return await self.get_by_id(id, organization_id)
+
     async def get_by_id_or_raise(self, id: str, organization_id: Optional[str] = None) -> ModelType:
         """Retrieves entity by ID or raises EntityNotFoundException."""
         entity = await self.get_by_id(id, organization_id)

@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'purple';
   size?: 'sm' | 'md';
 }
 
@@ -23,6 +23,7 @@ export const Badge: React.FC<BadgeProps> = ({
     danger: 'bg-rose-500/10 text-rose-400 border border-rose-500/30',
     info: 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30',
     neutral: 'bg-slate-800 text-slate-300 border border-slate-700',
+    purple: 'bg-purple-500/10 text-purple-400 border border-purple-500/30',
   };
 
   const sizes = {

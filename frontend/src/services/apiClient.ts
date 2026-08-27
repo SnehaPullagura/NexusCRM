@@ -1,5 +1,5 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
-import { APIErrorResponse, APIResponse } from '../types/api';
+import { APIErrorResponse, APIResponse, PaginatedResponse } from '../types/api';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
@@ -45,6 +45,10 @@ apiClient.interceptors.response.use(
 export const api = {
   get: async <T>(url: string, params?: any): Promise<APIResponse<T>> => {
     const res = await apiClient.get<APIResponse<T>>(url, { params });
+    return res.data;
+  },
+  getPaginated: async <T>(url: string, params?: any): Promise<PaginatedResponse<T>> => {
+    const res = await apiClient.get<PaginatedResponse<T>>(url, { params });
     return res.data;
   },
   post: async <T>(url: string, data?: any): Promise<APIResponse<T>> => {
