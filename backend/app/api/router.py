@@ -1,0 +1,86 @@
+import os
+import platform
+import time
+from datetime import datetime, timezone
+from typing import Any, Dict
+from fastapi import APIRouter, Depends, status
+from app.core.config import settings
+from app.core.database import check_db_connection
+from app.shared.schemas import APIResponse
+
+api_router = APIRouter()
+START_TIME = time.time()
+
+
+@api_router.get("/health", response_model=APIResponse[Dict[str, Any]], tags=["Health & System"])
+async def health_check():
+    """Basic application liveness and metadata health endpoint."""
+    uptime_seconds = int(time.time() - START_TIME)
+    data = {
+        "status": "healthy",
+        "app_name": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "environment": settings.ENVIRONMENT,
+        "uptime_seconds": uptime_seconds,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    return APIResponse.ok(data=data)
+
+
+@api_router.get("/health/db", response_model=APIResponse[Dict[str, Any]], tags=["Health & System"])
+async def database_health_check():
+    """Verifies relational database engine connectivity."""
+    db_status = await check_db_connection()
+    data = {
+        "database_connected": db_status,
+        "database_url_scheme": settings.DATABASE_URL.split("://")[0],
+        "status": "healthy" if db_status else "degraded",
+    }
+    return APIResponse.ok(data=data)
+
+
+@api_router.get("/health/system", response_model=APIResponse[Dict[str, Any]], tags=["Health & System"])
+async def system_metrics():
+    """Returns host system and platform architecture metrics."""
+    data = {
+        "platform": platform.platform(),
+        "python_version": platform.python_version(),
+        "system": platform.system(),
+        "architecture": platform.machine(),
+        "pid": os.getpid(),
+        "cors_origins_count": len(settings.CORS_ORIGINS) if isinstance(settings.CORS_ORIGINS, list) else 1,
+    }
+    return APIResponse.ok(data=data)
+
+
+@api_router.get("/health/modules", response_model=APIResponse[Dict[str, Any]], tags=["Health & System"])
+async def list_modules_status():
+    """Reports registration and operational status of all 22 CRM domain modules."""
+    modules = {
+        "01_identity": {"status": "ready_for_phase_2", "name": "Identity & Auth"},
+        "02_organizations": {"status": "ready_for_phase_3", "name": "Multi-Tenant Organizations"},
+        "03_users_permissions": {"status": "ready_for_phase_3", "name": "Users & RBAC"},
+        "04_customers": {"status": "ready_for_phase_4", "name": "Customers"},
+        "05_contacts": {"status": "ready_for_phase_4", "name": "Contacts"},
+        "06_activities": {"status": "ready_for_phase_5", "name": "Unified Activity Engine"},
+        "07_leads": {"status": "ready_for_phase_6", "name": "Lead Management"},
+        "08_opportunities": {"status": "ready_for_phase_7", "name": "Opportunities & Pipelines"},
+        "09_sales_pipelines": {"status": "ready_for_phase_7", "name": "Pipeline Stages"},
+        "10_tasks": {"status": "ready_for_phase_8", "name": "Tasks & Follow-ups"},
+        "11_follow_ups": {"status": "ready_for_phase_8", "name": "Reminders"},
+        "12_communications": {"status": "ready_for_phase_9", "name": "Communication Hub"},
+        "13_products": {"status": "ready_for_phase_10", "name": "Product Catalog"},
+        "14_quotes": {"status": "ready_for_phase_10", "name": "Quotes & Pricing"},
+        "15_invoices": {"status": "ready_for_phase_10", "name": "Invoices & Billing"},
+        "16_notifications": {"status": "ready_for_phase_12", "name": "Notification Engine"},
+        "17_calendar": {"status": "ready_for_phase_12", "name": "Calendar & Scheduling"},
+        "18_customer_journey": {"status": "ready_for_phase_11", "name": "Customer Journey Engine"},
+        "19_analytics": {"status": "ready_for_phase_13", "name": "Revenue Analytics"},
+        "20_reporting": {"status": "ready_for_phase_13", "name": "Reporting Engine"},
+        "21_data_pipeline": {"status": "ready_for_phase_14", "name": "Data Ingestion Pipeline"},
+        "22_search": {"status": "ready_for_phase_15", "name": "Unified Search Engine"},
+        "23_ai_ml": {"status": "ready_for_phase_16", "name": "AI & ML Intelligence Platform"},
+        "24_audit": {"status": "ready_for_phase_20", "name": "Audit Logging"},
+        "25_settings": {"status": "active", "name": "Core Settings & Infrastructure"},
+    }
+    return APIResponse.ok(data={"total_modules": len(modules), "modules": modules})
