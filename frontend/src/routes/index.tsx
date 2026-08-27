@@ -16,6 +16,7 @@ import { TaskListPage } from '../features/tasks/TaskListPage';
 import { CommunicationHubPage } from '../features/communications/CommunicationHubPage';
 import { QuoteListPage } from '../features/quotes/QuoteListPage';
 import { InvoiceListPage } from '../features/invoices/InvoiceListPage';
+import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -112,18 +113,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'journey',
-        element: (
-          <PhasePlaceholder
-            moduleName="Customer Journey Intelligence Engine"
-            phaseNumber={11}
-            description="Aggregates all customer touchpoints into a unified chronological journey with deterministic health and risk scores."
-            deliverables={[
-              'Unified journey event stream',
-              'Customer health score algorithm',
-              'Engagement and purchase intent index',
-            ]}
-          />
-        ),
+        element: <CustomerJourneyPage />,
       },
       {
         path: 'analytics',

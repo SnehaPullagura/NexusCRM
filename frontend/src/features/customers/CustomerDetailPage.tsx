@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { crmService } from '../../services/crmService';
+import { journeyService } from '../../services/journeyService';
 import { ActivityType, CustomerStatus, CustomerTier } from '../../types/crm';
+import { JourneyTimelineWidget } from '../journey/JourneyTimelineWidget';
 import {
   ArrowLeft,
   Building2,
@@ -49,10 +51,10 @@ export const CustomerDetailPage: React.FC = () => {
     enabled: !!id,
   });
 
-  // 2. Fetch Customer Timeline
-  const { data: timeline, isLoading: isTimelineLoading, refetch: refetchTimeline } = useQuery({
-    queryKey: ['customer-timeline', id],
-    queryFn: () => crmService.getCustomerTimeline(id!),
+  // 2. Fetch Customer 360 Journey
+  const { data: journeyData, isLoading: isJourneyLoading, refetch: refetchJourney } = useQuery({
+    queryKey: ['customer-journey', id],
+    queryFn: () => journeyService.getCustomerJourney(id!),
     enabled: !!id,
   });
 
@@ -252,7 +254,7 @@ export const CustomerDetailPage: React.FC = () => {
           }`}
         >
           <ActivityIcon className="w-4 h-4" />
-          Activity Stream Timeline ({timeline?.length || 0})
+          360 Journey Stream ({journeyData?.total_events || 0})
         </button>
 
         <button
@@ -280,14 +282,16 @@ export const CustomerDetailPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Tab 1: Chronological Activity Stream */}
+      {/* Tab 1: Chronological 360 Journey Stream */}
       {activeTab === 'timeline' && (
         <Card className="glass-card">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-base">Chronological Touchpoint Stream</CardTitle>
-                <CardDescription>All interaction touchpoints, calls, emails, and meetings with {customer.name}</CardDescription>
+                <CardTitle className="text-base">Chronological 360 Journey Stream</CardTitle>
+                <CardDescription>
+                  Aggregated touchpoints across Activities, Deals, Quotes, Invoices, Tasks, and Messages with {customer.name}
+                </CardDescription>
               </div>
               <Button
                 variant="primary"
@@ -300,11 +304,11 @@ export const CustomerDetailPage: React.FC = () => {
             </div>
           </CardHeader>
           <CardContent>
-            {isTimelineLoading ? (
+            {isJourneyLoading ? (
               <div className="py-10 flex justify-center">
                 <Spinner size="md" className="text-brand-400" />
               </div>
-            ) : !timeline || timeline.length === 0 ? (
+            ) : !journeyData || journeyData.events.length === 0 ? (
               <div className="text-center py-10 text-slate-400 text-xs space-y-2">
                 <ActivityIcon className="w-8 h-8 mx-auto text-slate-600" />
                 <p>No interactions logged yet for this customer.</p>
@@ -318,46 +322,7 @@ export const CustomerDetailPage: React.FC = () => {
                 </Button>
               </div>
             ) : (
-              <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-800">
-                {timeline.map((act) => (
-                  <div key={act.id} className="relative group">
-                    <div className="absolute -left-6 top-1.5 w-5 h-5 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center group-hover:border-brand-500 transition">
-                      <div className="w-1.5 h-1.5 rounded-full bg-brand-400" />
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-slate-700 transition space-y-2">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h4 className="text-xs font-semibold text-slate-100">{act.title}</h4>
-                          <p className="text-[11px] text-slate-400">
-                            By{' '}
-                            <span className="text-slate-300 font-medium">
-                              {act.performed_by?.full_name || 'Team Member'}
-                            </span>{' '}
-                            • {new Date(act.performed_at).toLocaleString()}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {act.duration_minutes ? (
-                            <span className="text-[10px] text-slate-400 font-mono">
-                              {act.duration_minutes}m
-                            </span>
-                          ) : null}
-                          <Badge variant="default" size="sm">
-                            {act.activity_type}
-                          </Badge>
-                        </div>
-                      </div>
-
-                      {act.description && (
-                        <p className="text-xs text-slate-300 bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/50">
-                          {act.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <JourneyTimelineWidget events={journeyData.events} />
             )}
           </CardContent>
         </Card>
@@ -540,7 +505,7 @@ export const CustomerDetailPage: React.FC = () => {
         isOpen={logModalOpen}
         onClose={() => setLogModalOpen(false)}
         onSuccess={() => {
-          refetchTimeline();
+          refetchJourney();
           refetchCustomer();
         }}
         customerId={customer.id}
