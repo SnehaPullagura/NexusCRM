@@ -18,6 +18,7 @@ import {
   Sparkles,
   Settings,
   ShieldCheck,
+  Database,
   Menu,
   X,
   Server,
@@ -64,6 +65,7 @@ const navItems: NavItem[] = [
   { name: 'AI Decision Hub', href: '/ai-insights', icon: Sparkles, badge: 'Phase 16-19', category: 'intelligence' },
   { name: 'Unified Search', href: '/search', icon: Search, badge: 'Phase 15', category: 'intelligence' },
 
+  { name: 'Data Pipeline', href: '/data-pipeline', icon: Database, badge: 'Phase 14', category: 'admin' },
   { name: 'Audit & Security', href: '/audit', icon: ShieldCheck, badge: 'Phase 20', category: 'admin' },
   { name: 'Settings', href: '/settings', icon: Settings, category: 'admin' },
 ];

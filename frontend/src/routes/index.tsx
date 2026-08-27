@@ -19,6 +19,7 @@ import { InvoiceListPage } from '../features/invoices/InvoiceListPage';
 import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { AnalyticsDashboardPage } from '../features/analytics/AnalyticsDashboardPage';
+import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -140,6 +141,10 @@ export const router = createBrowserRouter([
             ]}
           />
         ),
+      },
+      {
+        path: 'data-pipeline',
+        element: <DataManagementPage />,
       },
       {
         path: 'audit',

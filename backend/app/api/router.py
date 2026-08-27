@@ -13,6 +13,7 @@ from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.customers.router import router as customers_router
 from app.modules.customer_journey.router import router as journey_router
+from app.modules.data_pipeline.router import router as data_pipeline_router
 from app.modules.identity.router import router as identity_router
 from app.modules.invoices.router import router as invoices_router
 from app.modules.leads.router import router as leads_router
@@ -46,6 +47,7 @@ api_router.include_router(journey_router)
 api_router.include_router(calendar_router)
 api_router.include_router(notifications_router)
 api_router.include_router(analytics_router)
+api_router.include_router(data_pipeline_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -114,7 +116,7 @@ async def list_modules_status():
         "18_customer_journey": {"status": "active", "name": "Customer Journey Intelligence Engine"},
         "19_analytics": {"status": "active", "name": "Revenue & Pipeline Analytics Engine"},
         "20_reporting": {"status": "active", "name": "Executive Reporting & CSV/JSON Export Engine"},
-        "21_data_pipeline": {"status": "ready_for_phase_14", "name": "Data Ingestion Pipeline"},
+        "21_data_pipeline": {"status": "active", "name": "Bulk Data Ingestion & Webhook Pipeline"},
         "22_search": {"status": "ready_for_phase_15", "name": "Unified Search Engine"},
         "23_ai_ml": {"status": "ready_for_phase_16", "name": "AI & ML Intelligence Platform"},
         "24_audit": {"status": "ready_for_phase_20", "name": "Audit Logging"},
