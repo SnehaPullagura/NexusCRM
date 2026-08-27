@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, status
 from app.core.config import settings
 from app.core.database import check_db_connection
 from app.modules.activities.router import router as activities_router
+from app.modules.calendar.router import router as calendar_router
 from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.customers.router import router as customers_router
@@ -14,6 +15,7 @@ from app.modules.customer_journey.router import router as journey_router
 from app.modules.identity.router import router as identity_router
 from app.modules.invoices.router import router as invoices_router
 from app.modules.leads.router import router as leads_router
+from app.modules.notifications.router import router as notifications_router
 from app.modules.opportunities.router import router as opportunities_router
 from app.modules.organizations.router import router as organizations_router
 from app.modules.pipelines.router import router as pipelines_router
@@ -40,6 +42,8 @@ api_router.include_router(products_router)
 api_router.include_router(quotes_router)
 api_router.include_router(invoices_router)
 api_router.include_router(journey_router)
+api_router.include_router(calendar_router)
+api_router.include_router(notifications_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -103,8 +107,8 @@ async def list_modules_status():
         "13_products": {"status": "active", "name": "Product Catalog & Price Books"},
         "14_quotes": {"status": "active", "name": "CPQ Quotes & Pricing"},
         "15_invoices": {"status": "active", "name": "Invoices & Billing"},
-        "16_notifications": {"status": "ready_for_phase_12", "name": "Notification Engine"},
-        "17_calendar": {"status": "ready_for_phase_12", "name": "Calendar & Scheduling"},
+        "16_notifications": {"status": "active", "name": "In-App Notification Center & SLA Alerts"},
+        "17_calendar": {"status": "active", "name": "Calendar & Scheduling"},
         "18_customer_journey": {"status": "active", "name": "Customer Journey Intelligence Engine"},
         "19_analytics": {"status": "ready_for_phase_13", "name": "Revenue Analytics"},
         "20_reporting": {"status": "ready_for_phase_13", "name": "Reporting Engine"},

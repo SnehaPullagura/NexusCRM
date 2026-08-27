@@ -17,6 +17,7 @@ import { CommunicationHubPage } from '../features/communications/CommunicationHu
 import { QuoteListPage } from '../features/quotes/QuoteListPage';
 import { InvoiceListPage } from '../features/invoices/InvoiceListPage';
 import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
+import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -98,18 +99,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'calendar',
-        element: (
-          <PhasePlaceholder
-            moduleName="Calendar & Scheduling"
-            phaseNumber={12}
-            description="Visual calendar views (Day, Week, Month) displaying meetings, tasks, demo schedules, and follow-ups."
-            deliverables={[
-              'Day, Week, and Month calendar views',
-              'Activity and task synchronization',
-              'Direct meeting scheduling',
-            ]}
-          />
-        ),
+        element: <CalendarPage />,
       },
       {
         path: 'journey',

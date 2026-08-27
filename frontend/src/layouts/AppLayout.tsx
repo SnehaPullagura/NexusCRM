@@ -17,7 +17,6 @@ import {
   Search,
   Sparkles,
   Settings,
-  Bell,
   ShieldCheck,
   Menu,
   X,
@@ -35,6 +34,7 @@ import { HealthStatus } from '../types/api';
 import { useAuth } from '../features/auth/AuthContext';
 import { useOrganization } from '../features/organizations/OrganizationContext';
 import { CreateOrganizationModal } from '../features/organizations/CreateOrganizationModal';
+import { NotificationBellDropdown } from '../features/notifications/NotificationBellDropdown';
 
 interface NavItem {
   name: string;
@@ -364,11 +364,8 @@ export const AppLayout: React.FC = () => {
               </span>
             </div>
 
-            {/* Notifications */}
-            <button className="relative p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition">
-              <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-500" />
-            </button>
+            {/* Real-time Notification Center */}
+            <NotificationBellDropdown />
 
             {/* User Profile Dropdown */}
             <div className="relative" ref={userDropdownRef}>
