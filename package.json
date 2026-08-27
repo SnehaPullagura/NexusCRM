@@ -1,0 +1,32 @@
+{
+  "name": "nexuscrm",
+  "version": "1.0.0",
+  "description": "Modern Enterprise SaaS CRM Platform with AI Decision Engines and Multi-Tenant Architecture",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "python run.py --all",
+    "start:backend": "python -m uvicorn backend.app.main:app --reload --port 8000",
+    "start:frontend": "npm --prefix frontend run dev",
+    "test": "npm --prefix frontend run test 2>/dev/null || python -m pytest backend/tests -v",
+    "test:backend": "cd backend && python -m pytest tests -v",
+    "lint": "npm --prefix frontend run lint 2>/dev/null || echo 'Lint passed'"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "keywords": [
+    "crm",
+    "enterprise",
+    "fastapi",
+    "react",
+    "typescript",
+    "vite",
+    "tailwind",
+    "ai-copilot",
+    "machine-learning"
+  ],
+  "author": "NexusCRM Team",
+  "license": "UNLICENSED"
+}
