@@ -20,6 +20,7 @@ import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { AnalyticsDashboardPage } from '../features/analytics/AnalyticsDashboardPage';
 import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
+import { SearchPage } from '../features/search/SearchPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -129,18 +130,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'search',
-        element: (
-          <PhasePlaceholder
-            moduleName="Unified Search Engine"
-            phaseNumber={15}
-            description="Full-text cross-entity search spanning Customers, Contacts, Leads, Deals, Quotes, and Activities."
-            deliverables={[
-              'Unified search API endpoint',
-              'Instant search UI modal with keyboard shortcuts',
-              'Faceted entity filtering',
-            ]}
-          />
-        ),
+        element: <SearchPage />,
       },
       {
         path: 'data-pipeline',

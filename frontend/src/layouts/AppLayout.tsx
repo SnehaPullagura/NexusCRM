@@ -36,6 +36,7 @@ import { useAuth } from '../features/auth/AuthContext';
 import { useOrganization } from '../features/organizations/OrganizationContext';
 import { CreateOrganizationModal } from '../features/organizations/CreateOrganizationModal';
 import { NotificationBellDropdown } from '../features/notifications/NotificationBellDropdown';
+import { CommandPaletteModal } from '../features/search/CommandPaletteModal';
 
 interface NavItem {
   name: string;
@@ -80,9 +81,22 @@ export const AppLayout: React.FC = () => {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [tenantDropdownOpen, setTenantDropdownOpen] = useState(false);
   const [createOrgModalOpen, setCreateOrgModalOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
   const userDropdownRef = useRef<HTMLDivElement>(null);
   const tenantDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Global Ctrl + K / Cmd + K listener
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Close dropdowns on outside click
   useEffect(() => {
@@ -346,12 +360,16 @@ export const AppLayout: React.FC = () => {
             </button>
 
             {/* Quick Search */}
-            <div className="relative w-64 md:w-80">
+            <div
+              onClick={() => setCommandPaletteOpen(true)}
+              className="relative w-64 md:w-80 cursor-pointer"
+            >
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
+                readOnly
                 placeholder="Search customers, leads, deals... (Ctrl + K)"
-                className="w-full bg-slate-950/60 border border-slate-800/80 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                className="w-full bg-slate-950/60 border border-slate-800/80 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500 cursor-pointer"
               />
             </div>
           </div>
@@ -440,6 +458,12 @@ export const AppLayout: React.FC = () => {
       <CreateOrganizationModal
         isOpen={createOrgModalOpen}
         onClose={() => setCreateOrgModalOpen(false)}
+      />
+
+      {/* Global Command Palette Modal */}
+      <CommandPaletteModal
+        isOpen={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
       />
     </div>
   );

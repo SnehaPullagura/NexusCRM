@@ -23,6 +23,7 @@ from app.modules.organizations.router import router as organizations_router
 from app.modules.pipelines.router import router as pipelines_router
 from app.modules.products.router import router as products_router
 from app.modules.quotes.router import router as quotes_router
+from app.modules.search.router import router as search_router
 from app.modules.tasks.router import router as tasks_router
 from app.shared.schemas import APIResponse
 
@@ -48,6 +49,7 @@ api_router.include_router(calendar_router)
 api_router.include_router(notifications_router)
 api_router.include_router(analytics_router)
 api_router.include_router(data_pipeline_router)
+api_router.include_router(search_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -117,7 +119,7 @@ async def list_modules_status():
         "19_analytics": {"status": "active", "name": "Revenue & Pipeline Analytics Engine"},
         "20_reporting": {"status": "active", "name": "Executive Reporting & CSV/JSON Export Engine"},
         "21_data_pipeline": {"status": "active", "name": "Bulk Data Ingestion & Webhook Pipeline"},
-        "22_search": {"status": "ready_for_phase_15", "name": "Unified Search Engine"},
+        "22_search": {"status": "active", "name": "Unified Global Search Engine & Command Palette"},
         "23_ai_ml": {"status": "ready_for_phase_16", "name": "AI & ML Intelligence Platform"},
         "24_audit": {"status": "ready_for_phase_20", "name": "Audit Logging"},
         "25_settings": {"status": "active", "name": "Core Settings & Infrastructure"},
