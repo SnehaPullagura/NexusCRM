@@ -18,6 +18,7 @@ import { QuoteListPage } from '../features/quotes/QuoteListPage';
 import { InvoiceListPage } from '../features/invoices/InvoiceListPage';
 import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
+import { AnalyticsDashboardPage } from '../features/analytics/AnalyticsDashboardPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -107,18 +108,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'analytics',
-        element: (
-          <PhasePlaceholder
-            moduleName="Revenue Analytics & Reporting"
-            phaseNumber={13}
-            description="Reusable metric definitions, sales velocity, win-loss ratios, revenue forecasts, and exportable executive reports."
-            deliverables={[
-              'Reusable metric definitions library',
-              'Executive revenue dashboards & charts',
-              'Saved reports & CSV/PDF export',
-            ]}
-          />
-        ),
+        element: <AnalyticsDashboardPage />,
       },
       {
         path: 'ai-insights',

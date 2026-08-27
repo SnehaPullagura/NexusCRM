@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, status
 from app.core.config import settings
 from app.core.database import check_db_connection
 from app.modules.activities.router import router as activities_router
+from app.modules.analytics.router import router as analytics_router
 from app.modules.calendar.router import router as calendar_router
 from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
@@ -44,6 +45,7 @@ api_router.include_router(invoices_router)
 api_router.include_router(journey_router)
 api_router.include_router(calendar_router)
 api_router.include_router(notifications_router)
+api_router.include_router(analytics_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -110,8 +112,8 @@ async def list_modules_status():
         "16_notifications": {"status": "active", "name": "In-App Notification Center & SLA Alerts"},
         "17_calendar": {"status": "active", "name": "Calendar & Scheduling"},
         "18_customer_journey": {"status": "active", "name": "Customer Journey Intelligence Engine"},
-        "19_analytics": {"status": "ready_for_phase_13", "name": "Revenue Analytics"},
-        "20_reporting": {"status": "ready_for_phase_13", "name": "Reporting Engine"},
+        "19_analytics": {"status": "active", "name": "Revenue & Pipeline Analytics Engine"},
+        "20_reporting": {"status": "active", "name": "Executive Reporting & CSV/JSON Export Engine"},
         "21_data_pipeline": {"status": "ready_for_phase_14", "name": "Data Ingestion Pipeline"},
         "22_search": {"status": "ready_for_phase_15", "name": "Unified Search Engine"},
         "23_ai_ml": {"status": "ready_for_phase_16", "name": "AI & ML Intelligence Platform"},
