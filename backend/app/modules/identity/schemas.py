@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 class UserRegisterRequest(BaseModel):
     """Schema for user registration."""
 
-    email: EmailStr
+    email: str = Field(..., description="User email address")
     password: str = Field(min_length=8, max_length=100, description="Password must be at least 8 characters")
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
@@ -16,7 +16,7 @@ class UserRegisterRequest(BaseModel):
 class UserLoginRequest(BaseModel):
     """Schema for user login."""
 
-    email: EmailStr
+    email: str = Field(..., description="User email address")
     password: str
 
 
@@ -32,7 +32,7 @@ class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
-    email: EmailStr
+    email: str
     first_name: str
     last_name: str
     full_name: str
