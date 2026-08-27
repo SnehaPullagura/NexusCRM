@@ -9,6 +9,7 @@ from app.core.database import check_db_connection
 from app.modules.activities.router import router as activities_router
 from app.modules.ai_ml.router import router as ai_ml_router
 from app.modules.analytics.router import router as analytics_router
+from app.modules.audit.router import router as audit_router
 from app.modules.calendar.router import router as calendar_router
 from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
@@ -58,6 +59,7 @@ api_router.include_router(ai_ml_router)
 api_router.include_router(segmentation_router)
 api_router.include_router(forecasting_router)
 api_router.include_router(copilot_router)
+api_router.include_router(audit_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -129,7 +131,7 @@ async def list_modules_status():
         "21_data_pipeline": {"status": "active", "name": "Bulk Data Ingestion & Webhook Pipeline"},
         "22_search": {"status": "active", "name": "Unified Global Search Engine & Command Palette"},
         "23_ai_ml": {"status": "active", "name": "AI Decision Support & Predictive ML Platform"},
-        "24_audit": {"status": "ready_for_phase_20", "name": "Audit Logging"},
+        "24_audit": {"status": "active", "name": "Audit Logging & Security Compliance"},
         "25_settings": {"status": "active", "name": "Core Settings & Infrastructure"},
     }
     return APIResponse.ok(data={"total_modules": len(modules), "modules": modules})

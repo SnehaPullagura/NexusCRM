@@ -23,10 +23,10 @@ import { AIDecisionHubPage } from '../features/ai/AIDecisionHubPage';
 import { CustomerSegmentationPage } from '../features/segmentation/CustomerSegmentationPage';
 import { ForecastSimulationStudioPage } from '../features/forecasting/ForecastSimulationStudioPage';
 import { CopilotHubPage } from '../features/copilot/CopilotHubPage';
+import { AuditLogConsolePage } from '../features/audit/AuditLogConsolePage';
 import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
 import { SearchPage } from '../features/search/SearchPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
-import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
 export const router = createBrowserRouter([
   // Public Authentication Routes
@@ -142,18 +142,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'audit',
-        element: (
-          <PhasePlaceholder
-            moduleName="Audit Logging & Security"
-            phaseNumber={20}
-            description="Immutable audit trail of all data modifications, permission reviews, rate limiting, and security compliance."
-            deliverables={[
-              'Immutable audit log repository',
-              'Field-level change diff tracking',
-              'Rate limiting and security headers',
-            ]}
-          />
-        ),
+        element: <AuditLogConsolePage />,
       },
       {
         path: '*',
