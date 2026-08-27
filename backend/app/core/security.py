@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, Union
 import bcrypt
@@ -28,7 +29,7 @@ def create_access_token(
     roles: Optional[list] = None,
     expires_delta: Optional[timedelta] = None,
 ) -> str:
-    """Creates a signed JWT access token."""
+    """Creates a signed JWT access token with a unique jti."""
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta
     else:
@@ -36,6 +37,7 @@ def create_access_token(
 
     to_encode: Dict[str, Any] = {
         "sub": str(subject),
+        "jti": str(uuid.uuid4()),
         "exp": expire,
         "iat": datetime.now(timezone.utc),
         "type": "access",
@@ -49,7 +51,7 @@ def create_access_token(
 
 
 def create_refresh_token(subject: Union[str, Any], expires_delta: Optional[timedelta] = None) -> str:
-    """Creates a signed JWT refresh token."""
+    """Creates a signed JWT refresh token with a unique jti."""
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta
     else:
@@ -57,6 +59,7 @@ def create_refresh_token(subject: Union[str, Any], expires_delta: Optional[timed
 
     to_encode = {
         "sub": str(subject),
+        "jti": str(uuid.uuid4()),
         "exp": expire,
         "iat": datetime.now(timezone.utc),
         "type": "refresh",

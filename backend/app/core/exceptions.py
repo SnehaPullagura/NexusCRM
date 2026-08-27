@@ -34,37 +34,57 @@ class EntityNotFoundException(NexusCRMException):
 
 
 class TenantAccessViolationException(NexusCRMException):
-    def __init__(self, message: str = "Cross-tenant access violation.", details: Optional[Dict[str, Any]] = None):
+    def __init__(
+        self,
+        message: str = "Cross-tenant access violation.",
+        code: str = "TENANT_ACCESS_DENIED",
+        details: Optional[Dict[str, Any]] = None,
+    ):
         super().__init__(
             message=message,
-            code="TENANT_ACCESS_DENIED",
+            code=code,
             status_code=status.HTTP_403_FORBIDDEN,
             details=details,
         )
 
 
 class AuthenticationException(NexusCRMException):
-    def __init__(self, message: str = "Invalid credentials or token.", details: Optional[Dict[str, Any]] = None):
+    def __init__(
+        self,
+        message: str = "Invalid credentials or token.",
+        code: str = "AUTHENTICATION_FAILED",
+        details: Optional[Dict[str, Any]] = None,
+    ):
         super().__init__(
             message=message,
-            code="AUTHENTICATION_FAILED",
+            code=code,
             status_code=status.HTTP_401_UNAUTHORIZED,
             details=details,
         )
 
 
 class AuthorizationException(NexusCRMException):
-    def __init__(self, message: str = "Insufficient permissions to perform this action.", details: Optional[Dict[str, Any]] = None):
+    def __init__(
+        self,
+        message: str = "Insufficient permissions to perform this action.",
+        code: str = "PERMISSION_DENIED",
+        details: Optional[Dict[str, Any]] = None,
+    ):
         super().__init__(
             message=message,
-            code="PERMISSION_DENIED",
+            code=code,
             status_code=status.HTTP_403_FORBIDDEN,
             details=details,
         )
 
 
 class ConflictException(NexusCRMException):
-    def __init__(self, message: str, code: str = "RESOURCE_CONFLICT", details: Optional[Dict[str, Any]] = None):
+    def __init__(
+        self,
+        message: str,
+        code: str = "RESOURCE_CONFLICT",
+        details: Optional[Dict[str, Any]] = None,
+    ):
         super().__init__(
             message=message,
             code=code,
@@ -74,10 +94,15 @@ class ConflictException(NexusCRMException):
 
 
 class ValidationException(NexusCRMException):
-    def __init__(self, message: str, details: Optional[Dict[str, Any]] = None):
+    def __init__(
+        self,
+        message: str,
+        code: str = "VALIDATION_ERROR",
+        details: Optional[Dict[str, Any]] = None,
+    ):
         super().__init__(
             message=message,
-            code="VALIDATION_ERROR",
+            code=code,
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             details=details,
         )

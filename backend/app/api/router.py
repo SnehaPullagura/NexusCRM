@@ -6,12 +6,17 @@ from typing import Any, Dict
 from fastapi import APIRouter, Depends, status
 from app.core.config import settings
 from app.core.database import check_db_connection
+from app.modules.identity.router import router as identity_router
 from app.shared.schemas import APIResponse
 
 api_router = APIRouter()
 START_TIME = time.time()
 
+# 1. Mount Core Domain Routers
+api_router.include_router(identity_router)
 
+
+# 2. Health & Diagnostic Endpoints
 @api_router.get("/health", response_model=APIResponse[Dict[str, Any]], tags=["Health & System"])
 async def health_check():
     """Basic application liveness and metadata health endpoint."""
@@ -57,7 +62,7 @@ async def system_metrics():
 async def list_modules_status():
     """Reports registration and operational status of all 22 CRM domain modules."""
     modules = {
-        "01_identity": {"status": "ready_for_phase_2", "name": "Identity & Auth"},
+        "01_identity": {"status": "active", "name": "Identity & Auth"},
         "02_organizations": {"status": "ready_for_phase_3", "name": "Multi-Tenant Organizations"},
         "03_users_permissions": {"status": "ready_for_phase_3", "name": "Users & RBAC"},
         "04_customers": {"status": "ready_for_phase_4", "name": "Customers"},

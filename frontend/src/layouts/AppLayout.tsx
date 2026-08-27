@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useLocation, Outlet } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { Link, useLocation, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -22,11 +22,15 @@ import {
   X,
   Server,
   Layers,
+  LogOut,
+  User as UserIcon,
+  ChevronDown,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../services/apiClient';
 import { HealthStatus } from '../types/api';
 import { Badge } from '../components/ui/Badge';
+import { useAuth } from '../features/auth/AuthContext';
 
 interface NavItem {
   name: string;
@@ -43,7 +47,7 @@ const navItems: NavItem[] = [
   { name: 'Contacts', href: '/contacts', icon: Users, badge: 'Phase 4', category: 'sales' },
   { name: 'Opportunities', href: '/opportunities', icon: TrendingUp, badge: 'Phase 7', category: 'sales' },
   { name: 'Pipelines', href: '/pipelines', icon: GitPullRequest, badge: 'Phase 7', category: 'sales' },
-  
+
   { name: 'Activities', href: '/activities', icon: Activity, badge: 'Phase 5', category: 'operations' },
   { name: 'Tasks & Follow-ups', href: '/tasks', icon: CheckSquare, badge: 'Phase 8', category: 'operations' },
   { name: 'Quotes', href: '/quotes', icon: FileText, badge: 'Phase 10', category: 'operations' },
@@ -61,7 +65,22 @@ const navItems: NavItem[] = [
 
 export const AppLayout: React.FC = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close user dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setUserDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // Poll backend health status
   const { data: healthData, isError: healthError } = useQuery({
@@ -71,6 +90,15 @@ export const AppLayout: React.FC = () => {
   });
 
   const isConnected = !healthError && healthData?.data?.status === 'healthy';
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
+
+  const initials = user
+    ? `${user.first_name?.charAt(0) || ''}${user.last_name?.charAt(0) || ''}`.toUpperCase()
+    : 'SA';
 
   return (
     <div className="flex h-screen bg-[#060b14] text-slate-100 overflow-hidden">
@@ -126,7 +154,7 @@ export const AppLayout: React.FC = () => {
           <div>
             <div className="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Sales & CRM</div>
             <div className="space-y-1">
-              {navItems.filter(i => i.category === 'core' || i.category === 'sales').map((item) => {
+              {navItems.filter((i) => i.category === 'core' || i.category === 'sales').map((item) => {
                 const Icon = item.icon;
                 const isActive = location.pathname === item.href;
                 return (
@@ -159,7 +187,7 @@ export const AppLayout: React.FC = () => {
           <div>
             <div className="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Revenue Operations</div>
             <div className="space-y-1">
-              {navItems.filter(i => i.category === 'operations').map((item) => {
+              {navItems.filter((i) => i.category === 'operations').map((item) => {
                 const Icon = item.icon;
                 const isActive = location.pathname === item.href;
                 return (
@@ -192,7 +220,7 @@ export const AppLayout: React.FC = () => {
           <div>
             <div className="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Intelligence & AI</div>
             <div className="space-y-1">
-              {navItems.filter(i => i.category === 'intelligence').map((item) => {
+              {navItems.filter((i) => i.category === 'intelligence').map((item) => {
                 const Icon = item.icon;
                 const isActive = location.pathname === item.href;
                 return (
@@ -273,15 +301,61 @@ export const AppLayout: React.FC = () => {
               <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-500" />
             </button>
 
-            {/* User Profile */}
-            <div className="flex items-center gap-2.5 pl-2 border-l border-slate-800">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-md">
-                SA
-              </div>
-              <div className="hidden md:block text-left">
-                <div className="text-xs font-semibold text-slate-200 leading-tight">Admin User</div>
-                <div className="text-[10px] text-slate-400 leading-tight">Organization Owner</div>
-              </div>
+            {/* User Profile Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                className="flex items-center gap-2.5 pl-2 border-l border-slate-800 hover:opacity-90 transition focus:outline-none"
+              >
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                  {initials}
+                </div>
+                <div className="hidden md:block text-left">
+                  <div className="text-xs font-semibold text-slate-200 leading-tight">
+                    {user?.full_name || 'Admin User'}
+                  </div>
+                  <div className="text-[10px] text-slate-400 leading-tight truncate max-w-[120px]">
+                    {user?.email || 'admin@nexuscrm.io'}
+                  </div>
+                </div>
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden md:block" />
+              </button>
+
+              {userDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-52 rounded-xl bg-slate-900 border border-slate-800 shadow-2xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="px-3.5 py-2 border-b border-slate-800/80">
+                    <p className="text-xs font-semibold text-white">{user?.full_name}</p>
+                    <p className="text-[10px] text-slate-400 truncate">{user?.email}</p>
+                  </div>
+                  <div className="py-1">
+                    <Link
+                      to="/profile"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-slate-300 hover:bg-slate-800 hover:text-white transition"
+                    >
+                      <UserIcon className="w-4 h-4 text-slate-400" />
+                      <span>Account Profile</span>
+                    </Link>
+                    <Link
+                      to="/settings"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-slate-300 hover:bg-slate-800 hover:text-white transition"
+                    >
+                      <Settings className="w-4 h-4 text-slate-400" />
+                      <span>Settings</span>
+                    </Link>
+                  </div>
+                  <div className="pt-1 border-t border-slate-800/80">
+                    <button
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-rose-400 hover:bg-rose-500/10 transition text-left"
+                    >
+                      <LogOut className="w-4 h-4 text-rose-400" />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </header>
