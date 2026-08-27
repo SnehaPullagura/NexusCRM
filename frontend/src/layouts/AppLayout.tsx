@@ -17,6 +17,7 @@ import {
   Search,
   Sparkles,
   Brain,
+  LineChart,
   Settings,
   ShieldCheck,
   Database,
@@ -66,6 +67,7 @@ const navItems: NavItem[] = [
   { name: 'Revenue Analytics', href: '/analytics', icon: BarChart3, badge: 'Phase 13', category: 'intelligence' },
   { name: 'AI Decision Hub', href: '/ai-insights', icon: Sparkles, badge: 'Phase 16', category: 'intelligence' },
   { name: 'Segmentation & NBA', href: '/segmentation', icon: Brain, badge: 'Phase 17', category: 'intelligence' },
+  { name: 'Forecast Simulator', href: '/forecast-simulator', icon: LineChart, badge: 'Phase 18', category: 'intelligence' },
   { name: 'Unified Search', href: '/search', icon: Search, badge: 'Phase 15', category: 'intelligence' },
 
   { name: 'Data Pipeline', href: '/data-pipeline', icon: Database, badge: 'Phase 14', category: 'admin' },
