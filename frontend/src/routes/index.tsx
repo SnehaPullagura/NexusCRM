@@ -4,6 +4,7 @@ import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ProfilePage } from '../features/profile/ProfilePage';
+import { SettingsPage } from '../features/settings/SettingsPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -34,6 +35,10 @@ export const router = createBrowserRouter([
       {
         path: 'profile',
         element: <ProfilePage />,
+      },
+      {
+        path: 'settings',
+        element: <SettingsPage />,
       },
       {
         path: 'leads',
@@ -260,21 +265,6 @@ export const router = createBrowserRouter([
               'Immutable audit log repository',
               'Field-level change diff tracking',
               'Rate limiting and security headers',
-            ]}
-          />
-        ),
-      },
-      {
-        path: 'settings',
-        element: (
-          <PhasePlaceholder
-            moduleName="Settings & Multi-Tenant Management"
-            phaseNumber={3}
-            description="Manage organization settings, user invitations, role-based access permissions, and billing subscriptions."
-            deliverables={[
-              'Organization profile & branding',
-              'User roles & permission matrix (RBAC)',
-              'API keys & webhook configurations',
             ]}
           />
         ),

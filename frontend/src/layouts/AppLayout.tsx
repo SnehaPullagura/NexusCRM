@@ -25,12 +25,15 @@ import {
   LogOut,
   User as UserIcon,
   ChevronDown,
+  Plus,
+  Check,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../services/apiClient';
 import { HealthStatus } from '../types/api';
-import { Badge } from '../components/ui/Badge';
 import { useAuth } from '../features/auth/AuthContext';
+import { useOrganization } from '../features/organizations/OrganizationContext';
+import { CreateOrganizationModal } from '../features/organizations/CreateOrganizationModal';
 
 interface NavItem {
   name: string;
@@ -67,15 +70,24 @@ export const AppLayout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { currentOrganization, organizations, switchOrganization } = useOrganization();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [tenantDropdownOpen, setTenantDropdownOpen] = useState(false);
+  const [createOrgModalOpen, setCreateOrgModalOpen] = useState(false);
 
-  // Close user dropdown on outside click
+  const userDropdownRef = useRef<HTMLDivElement>(null);
+  const tenantDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (userDropdownRef.current && !userDropdownRef.current.contains(event.target as Node)) {
         setUserDropdownOpen(false);
+      }
+      if (tenantDropdownRef.current && !tenantDropdownRef.current.contains(event.target as Node)) {
+        setTenantDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -137,15 +149,70 @@ export const AppLayout: React.FC = () => {
           </button>
         </div>
 
-        {/* Tenant Indicator */}
-        <div className="px-4 py-3 border-b border-slate-800/50 bg-slate-900/40">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-brand-400" />
-              <div className="text-xs font-semibold text-slate-200 truncate">Acme Global Org</div>
+        {/* Tenant Switcher Dropdown */}
+        <div className="relative px-3 py-2.5 border-b border-slate-800/60 bg-slate-950/30" ref={tenantDropdownRef}>
+          <button
+            onClick={() => setTenantDropdownOpen(!tenantDropdownOpen)}
+            className="w-full flex items-center justify-between p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 transition text-left focus:outline-none"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-6 h-6 rounded-md bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 shrink-0">
+                <Building2 className="w-3.5 h-3.5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-slate-200 truncate">
+                  {currentOrganization?.name || 'Loading Org...'}
+                </p>
+                <p className="text-[10px] text-slate-400 truncate">
+                  {currentOrganization?.current_user_role || 'Tenant'}
+                </p>
+              </div>
             </div>
-            <Badge variant="info" size="sm">Tenant</Badge>
-          </div>
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-2" />
+          </button>
+
+          {/* Tenant Dropdown Menu */}
+          {tenantDropdownOpen && (
+            <div className="absolute left-3 right-3 mt-1.5 rounded-xl bg-slate-900 border border-slate-800 shadow-2xl py-1.5 z-50">
+              <div className="px-3 py-1.5 border-b border-slate-800 text-[10px] uppercase font-bold text-slate-400">
+                Workspaces ({organizations.length})
+              </div>
+              <div className="max-h-48 overflow-y-auto py-1">
+                {organizations.map((org) => {
+                  const isSelected = org.id === currentOrganization?.id;
+                  return (
+                    <button
+                      key={org.id}
+                      onClick={() => {
+                        switchOrganization(org.id);
+                        setTenantDropdownOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs transition ${
+                        isSelected
+                          ? 'bg-brand-500/15 text-brand-400 font-semibold'
+                          : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      }`}
+                    >
+                      <span className="truncate">{org.name}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-brand-400" />}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="pt-1 border-t border-slate-800">
+                <button
+                  onClick={() => {
+                    setTenantDropdownOpen(false);
+                    setCreateOrgModalOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2 text-xs text-brand-400 hover:bg-brand-500/10 transition font-medium"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>New Workspace</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Navigation Items */}
@@ -302,7 +369,7 @@ export const AppLayout: React.FC = () => {
             </button>
 
             {/* User Profile Dropdown */}
-            <div className="relative" ref={dropdownRef}>
+            <div className="relative" ref={userDropdownRef}>
               <button
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 className="flex items-center gap-2.5 pl-2 border-l border-slate-800 hover:opacity-90 transition focus:outline-none"
@@ -342,7 +409,7 @@ export const AppLayout: React.FC = () => {
                       className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-slate-300 hover:bg-slate-800 hover:text-white transition"
                     >
                       <Settings className="w-4 h-4 text-slate-400" />
-                      <span>Settings</span>
+                      <span>Workspace Settings</span>
                     </Link>
                   </div>
                   <div className="pt-1 border-t border-slate-800/80">
@@ -367,6 +434,12 @@ export const AppLayout: React.FC = () => {
           </div>
         </main>
       </div>
+
+      {/* Create Workspace Modal */}
+      <CreateOrganizationModal
+        isOpen={createOrgModalOpen}
+        onClose={() => setCreateOrgModalOpen(false)}
+      />
     </div>
   );
 };
