@@ -19,6 +19,7 @@ import {
   Brain,
   LineChart,
   Bot,
+  Sliders,
   Settings,
   ShieldCheck,
   Database,
@@ -75,6 +76,7 @@ const navItems: NavItem[] = [
 
   { name: 'Data Pipeline', href: '/data-pipeline', icon: Database, badge: 'Phase 14', category: 'admin' },
   { name: 'Audit & Security', href: '/audit', icon: ShieldCheck, badge: 'Phase 20', category: 'admin' },
+  { name: 'Custom Fields', href: '/settings/custom-fields', icon: Sliders, badge: 'Phase 21', category: 'admin' },
   { name: 'Settings', href: '/settings', icon: Settings, category: 'admin' },
 ];
 

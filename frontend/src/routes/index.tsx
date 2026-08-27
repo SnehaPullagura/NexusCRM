@@ -24,6 +24,7 @@ import { CustomerSegmentationPage } from '../features/segmentation/CustomerSegme
 import { ForecastSimulationStudioPage } from '../features/forecasting/ForecastSimulationStudioPage';
 import { CopilotHubPage } from '../features/copilot/CopilotHubPage';
 import { AuditLogConsolePage } from '../features/audit/AuditLogConsolePage';
+import { CustomFieldsManagerPage } from '../features/custom-fields/CustomFieldsManagerPage';
 import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
 import { SearchPage } from '../features/search/SearchPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
@@ -143,6 +144,10 @@ export const router = createBrowserRouter([
       {
         path: 'audit',
         element: <AuditLogConsolePage />,
+      },
+      {
+        path: 'settings/custom-fields',
+        element: <CustomFieldsManagerPage />,
       },
       {
         path: '*',

@@ -14,6 +14,7 @@ from app.modules.calendar.router import router as calendar_router
 from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.copilot.router import router as copilot_router
+from app.modules.custom_fields.router import router as custom_fields_router
 from app.modules.customers.router import router as customers_router
 from app.modules.customer_journey.router import router as journey_router
 from app.modules.data_pipeline.router import router as data_pipeline_router
@@ -60,6 +61,7 @@ api_router.include_router(segmentation_router)
 api_router.include_router(forecasting_router)
 api_router.include_router(copilot_router)
 api_router.include_router(audit_router)
+api_router.include_router(custom_fields_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -132,6 +134,7 @@ async def list_modules_status():
         "22_search": {"status": "active", "name": "Unified Global Search Engine & Command Palette"},
         "23_ai_ml": {"status": "active", "name": "AI Decision Support & Predictive ML Platform"},
         "24_audit": {"status": "active", "name": "Audit Logging & Security Compliance"},
-        "25_settings": {"status": "active", "name": "Core Settings & Infrastructure"},
+        "25_custom_fields": {"status": "active", "name": "Custom Fields & Schema Extensibility"},
+        "26_settings": {"status": "active", "name": "Core Settings & Infrastructure"},
     }
     return APIResponse.ok(data={"total_modules": len(modules), "modules": modules})
