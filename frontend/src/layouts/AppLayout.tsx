@@ -18,6 +18,7 @@ import {
   Sparkles,
   Brain,
   LineChart,
+  Bot,
   Settings,
   ShieldCheck,
   Database,
@@ -39,6 +40,7 @@ import { useOrganization } from '../features/organizations/OrganizationContext';
 import { CreateOrganizationModal } from '../features/organizations/CreateOrganizationModal';
 import { NotificationBellDropdown } from '../features/notifications/NotificationBellDropdown';
 import { CommandPaletteModal } from '../features/search/CommandPaletteModal';
+import { CopilotDrawer } from '../features/copilot/CopilotDrawer';
 
 interface NavItem {
   name: string;
@@ -68,6 +70,7 @@ const navItems: NavItem[] = [
   { name: 'AI Decision Hub', href: '/ai-insights', icon: Sparkles, badge: 'Phase 16', category: 'intelligence' },
   { name: 'Segmentation & NBA', href: '/segmentation', icon: Brain, badge: 'Phase 17', category: 'intelligence' },
   { name: 'Forecast Simulator', href: '/forecast-simulator', icon: LineChart, badge: 'Phase 18', category: 'intelligence' },
+  { name: 'Nexus Copilot', href: '/copilot', icon: Bot, badge: 'Phase 19', category: 'intelligence' },
   { name: 'Unified Search', href: '/search', icon: Search, badge: 'Phase 15', category: 'intelligence' },
 
   { name: 'Data Pipeline', href: '/data-pipeline', icon: Database, badge: 'Phase 14', category: 'admin' },
@@ -86,6 +89,7 @@ export const AppLayout: React.FC = () => {
   const [tenantDropdownOpen, setTenantDropdownOpen] = useState(false);
   const [createOrgModalOpen, setCreateOrgModalOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [copilotOpen, setCopilotOpen] = useState(false);
 
   const userDropdownRef = useRef<HTMLDivElement>(null);
   const tenantDropdownRef = useRef<HTMLDivElement>(null);
@@ -391,6 +395,15 @@ export const AppLayout: React.FC = () => {
             {/* Real-time Notification Center */}
             <NotificationBellDropdown />
 
+            {/* AI Copilot Drawer Trigger */}
+            <button
+              onClick={() => setCopilotOpen(true)}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-brand-500/20 text-brand-300 border border-brand-500/30 hover:bg-brand-500/30 transition text-xs font-semibold"
+            >
+              <Bot className="w-4 h-4 text-brand-400" />
+              <span className="hidden sm:inline">Ask Copilot</span>
+            </button>
+
             {/* User Profile Dropdown */}
             <div className="relative" ref={userDropdownRef}>
               <button
@@ -468,6 +481,12 @@ export const AppLayout: React.FC = () => {
       <CommandPaletteModal
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
+      />
+
+      {/* Global AI Copilot Slide-out Drawer */}
+      <CopilotDrawer
+        isOpen={copilotOpen}
+        onClose={() => setCopilotOpen(false)}
       />
     </div>
   );

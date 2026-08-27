@@ -12,6 +12,7 @@ from app.modules.analytics.router import router as analytics_router
 from app.modules.calendar.router import router as calendar_router
 from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
+from app.modules.copilot.router import router as copilot_router
 from app.modules.customers.router import router as customers_router
 from app.modules.customer_journey.router import router as journey_router
 from app.modules.data_pipeline.router import router as data_pipeline_router
@@ -56,6 +57,7 @@ api_router.include_router(search_router)
 api_router.include_router(ai_ml_router)
 api_router.include_router(segmentation_router)
 api_router.include_router(forecasting_router)
+api_router.include_router(copilot_router)
 
 
 # 2. Health & Diagnostic Endpoints

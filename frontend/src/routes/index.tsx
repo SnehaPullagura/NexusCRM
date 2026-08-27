@@ -22,6 +22,7 @@ import { AnalyticsDashboardPage } from '../features/analytics/AnalyticsDashboard
 import { AIDecisionHubPage } from '../features/ai/AIDecisionHubPage';
 import { CustomerSegmentationPage } from '../features/segmentation/CustomerSegmentationPage';
 import { ForecastSimulationStudioPage } from '../features/forecasting/ForecastSimulationStudioPage';
+import { CopilotHubPage } from '../features/copilot/CopilotHubPage';
 import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
 import { SearchPage } from '../features/search/SearchPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
@@ -126,6 +127,10 @@ export const router = createBrowserRouter([
       {
         path: 'forecast-simulator',
         element: <ForecastSimulationStudioPage />,
+      },
+      {
+        path: 'copilot',
+        element: <CopilotHubPage />,
       },
       {
         path: 'search',
