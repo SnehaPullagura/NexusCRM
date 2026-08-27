@@ -61,10 +61,10 @@ class ImportJob(Base, UUIDPrimaryKeyMixin, TenantMixin, AuditMixin, TimestampMix
     )
 
 
-class WebhookSubscription(Base, UUIDPrimaryKeyMixin, TenantMixin, AuditMixin, TimestampMixin):
+class DataPipelineWebhook(Base, UUIDPrimaryKeyMixin, TenantMixin, AuditMixin, TimestampMixin):
     """Webhook destination subscription configuration."""
 
-    __tablename__ = "webhook_subscriptions"
+    __tablename__ = "data_pipeline_webhooks"
 
     name: Mapped[str] = mapped_column(
         String(255),
@@ -89,22 +89,22 @@ class WebhookSubscription(Base, UUIDPrimaryKeyMixin, TenantMixin, AuditMixin, Ti
         nullable=False,
     )
 
-    deliveries: Mapped[list["WebhookDelivery"]] = relationship(
-        "WebhookDelivery",
+    deliveries: Mapped[list["DataPipelineWebhookDelivery"]] = relationship(
+        "DataPipelineWebhookDelivery",
         back_populates="subscription",
         cascade="all, delete-orphan",
-        order_by="desc(WebhookDelivery.created_at)",
+        order_by="desc(DataPipelineWebhookDelivery.created_at)",
     )
 
 
-class WebhookDelivery(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class DataPipelineWebhookDelivery(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     """Log of outbound webhook dispatch attempts."""
 
-    __tablename__ = "webhook_deliveries"
+    __tablename__ = "data_pipeline_webhook_deliveries"
 
     subscription_id: Mapped[str] = mapped_column(
         String(36),
-        ForeignKey("webhook_subscriptions.id", ondelete="CASCADE"),
+        ForeignKey("data_pipeline_webhooks.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -140,7 +140,12 @@ class WebhookDelivery(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         nullable=True,
     )
 
-    subscription: Mapped[WebhookSubscription] = relationship(
-        "WebhookSubscription",
+    subscription: Mapped[DataPipelineWebhook] = relationship(
+        "DataPipelineWebhook",
         back_populates="deliveries",
     )
+
+
+# Backward compatibility aliases
+WebhookSubscription = DataPipelineWebhook
+WebhookDelivery = DataPipelineWebhookDelivery

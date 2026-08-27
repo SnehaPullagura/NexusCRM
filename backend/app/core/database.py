@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from app.core.config import settings
 from app.core.logging import logger
+from app.shared.models import Base
 
 # Build Async Engine
 engine_kwargs = {
