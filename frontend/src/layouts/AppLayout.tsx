@@ -9,6 +9,7 @@ import {
   GitPullRequest,
   Activity,
   CheckSquare,
+  MessageSquare,
   FileText,
   CreditCard,
   Calendar,
@@ -53,6 +54,7 @@ const navItems: NavItem[] = [
 
   { name: 'Activities', href: '/activities', icon: Activity, badge: 'Phase 5', category: 'operations' },
   { name: 'Tasks & Follow-ups', href: '/tasks', icon: CheckSquare, badge: 'Phase 8', category: 'operations' },
+  { name: 'Communications', href: '/communications', icon: MessageSquare, badge: 'Phase 9', category: 'operations' },
   { name: 'Quotes', href: '/quotes', icon: FileText, badge: 'Phase 10', category: 'operations' },
   { name: 'Invoices', href: '/invoices', icon: CreditCard, badge: 'Phase 10', category: 'operations' },
   { name: 'Calendar', href: '/calendar', icon: Calendar, badge: 'Phase 12', category: 'operations' },

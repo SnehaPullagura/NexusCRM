@@ -12,6 +12,8 @@ import { ActivityFeedPage } from '../features/activities/ActivityFeedPage';
 import { LeadListPage } from '../features/leads/LeadListPage';
 import { OpportunityListPage } from '../features/opportunities/OpportunityListPage';
 import { PipelineSettingsPage } from '../features/pipelines/PipelineSettingsPage';
+import { TaskListPage } from '../features/tasks/TaskListPage';
+import { CommunicationHubPage } from '../features/communications/CommunicationHubPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { PhasePlaceholder } from '../features/placeholder/PhasePlaceholder';
 
@@ -77,18 +79,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'tasks',
-        element: (
-          <PhasePlaceholder
-            moduleName="Tasks & Follow-Ups"
-            phaseNumber={8}
-            description="Task assignment, due dates, priority matrices, and automatic follow-up reminders linked to customers and deals."
-            deliverables={[
-              'Task creation, prioritization, and assignment',
-              'Overdue task detection and alerts',
-              'Follow-up schedule triggers',
-            ]}
-          />
-        ),
+        element: <TaskListPage />,
+      },
+      {
+        path: 'communications',
+        element: <CommunicationHubPage />,
       },
       {
         path: 'quotes',

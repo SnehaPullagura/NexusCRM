@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, status
 from app.core.config import settings
 from app.core.database import check_db_connection
 from app.modules.activities.router import router as activities_router
+from app.modules.communications.router import router as communications_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.customers.router import router as customers_router
 from app.modules.identity.router import router as identity_router
@@ -14,6 +15,7 @@ from app.modules.leads.router import router as leads_router
 from app.modules.opportunities.router import router as opportunities_router
 from app.modules.organizations.router import router as organizations_router
 from app.modules.pipelines.router import router as pipelines_router
+from app.modules.tasks.router import router as tasks_router
 from app.shared.schemas import APIResponse
 
 api_router = APIRouter()
@@ -28,6 +30,8 @@ api_router.include_router(activities_router)
 api_router.include_router(leads_router)
 api_router.include_router(pipelines_router)
 api_router.include_router(opportunities_router)
+api_router.include_router(tasks_router)
+api_router.include_router(communications_router)
 
 
 # 2. Health & Diagnostic Endpoints
@@ -85,9 +89,9 @@ async def list_modules_status():
         "07_leads": {"status": "active", "name": "Lead Management & Qualification"},
         "08_opportunities": {"status": "active", "name": "Opportunities & Deals"},
         "09_sales_pipelines": {"status": "active", "name": "Pipeline Stages & Kanban"},
-        "10_tasks": {"status": "ready_for_phase_8", "name": "Tasks & Follow-ups"},
-        "11_follow_ups": {"status": "ready_for_phase_8", "name": "Reminders"},
-        "12_communications": {"status": "ready_for_phase_9", "name": "Communication Hub"},
+        "10_tasks": {"status": "active", "name": "Tasks & Follow-ups"},
+        "11_follow_ups": {"status": "active", "name": "Reminders & Alerts"},
+        "12_communications": {"status": "active", "name": "Communication Hub & Templates"},
         "13_products": {"status": "ready_for_phase_10", "name": "Product Catalog"},
         "14_quotes": {"status": "ready_for_phase_10", "name": "Quotes & Pricing"},
         "15_invoices": {"status": "ready_for_phase_10", "name": "Invoices & Billing"},
