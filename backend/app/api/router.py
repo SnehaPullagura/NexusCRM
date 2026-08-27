@@ -25,6 +25,7 @@ from app.modules.pipelines.router import router as pipelines_router
 from app.modules.products.router import router as products_router
 from app.modules.quotes.router import router as quotes_router
 from app.modules.search.router import router as search_router
+from app.modules.segmentation.router import router as segmentation_router
 from app.modules.tasks.router import router as tasks_router
 from app.shared.schemas import APIResponse
 
@@ -52,6 +53,7 @@ api_router.include_router(analytics_router)
 api_router.include_router(data_pipeline_router)
 api_router.include_router(search_router)
 api_router.include_router(ai_ml_router)
+api_router.include_router(segmentation_router)
 
 
 # 2. Health & Diagnostic Endpoints

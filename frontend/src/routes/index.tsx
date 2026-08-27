@@ -20,6 +20,7 @@ import { CustomerJourneyPage } from '../features/journey/CustomerJourneyPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { AnalyticsDashboardPage } from '../features/analytics/AnalyticsDashboardPage';
 import { AIDecisionHubPage } from '../features/ai/AIDecisionHubPage';
+import { CustomerSegmentationPage } from '../features/segmentation/CustomerSegmentationPage';
 import { DataManagementPage } from '../features/data-pipeline/DataManagementPage';
 import { SearchPage } from '../features/search/SearchPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
@@ -116,6 +117,10 @@ export const router = createBrowserRouter([
       {
         path: 'ai-insights',
         element: <AIDecisionHubPage />,
+      },
+      {
+        path: 'segmentation',
+        element: <CustomerSegmentationPage />,
       },
       {
         path: 'search',
