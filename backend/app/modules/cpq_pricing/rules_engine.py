@@ -46,6 +46,24 @@ class CPQPricingEngine:
                             }
                         )
 
+        # 2. Product Bundle Discounts
+        cart_product_ids = {str(item.get("product_id")) for item in items if item.get("product_id")}
+        for rule in self.rules:
+            if rule.rule_type == PricingRuleType.BUNDLE_DISCOUNT and rule.target_product_ids:
+                required_bundle = set(rule.target_product_ids)
+                if required_bundle.issubset(cart_product_ids):
+                    bundle_disc = (subtotal * (rule.discount_percentage / 100.0)) + rule.discount_amount
+                    total_discount += bundle_disc
+                    applied_rules.append(
+                        {
+                            "rule_id": rule.id,
+                            "rule_name": rule.name,
+                            "type": rule.rule_type.value,
+                            "discount_amount": round(bundle_disc, 2),
+                            "target": f"Bundle: {', '.join(rule.target_product_ids)}",
+                        }
+                    )
+
         # 2. Customer Tier Pricing Overrides
         tier_multipliers = {
             "ENTERPRISE": 12.0,
