@@ -102,3 +102,91 @@ class CustomerHealthService:
             risk_level=risk,
             recommended_action=action,
         )
+
+    @staticmethod
+    def predict_churn_probability(
+        health_score: float,
+        days_to_renewal: int = 90,
+        annual_contract_value: float = 0.0,
+    ) -> Dict[str, Any]:
+        """
+        Calculate churn risk probability percentage and financial ARR at risk.
+        Health score impact: Low health (<50) significantly compounds as renewal date approaches (<90 days).
+        """
+        # Base risk from health deficit
+        health_deficit = max(0.0, (100.0 - health_score) / 100.0)
+        base_probability = (health_deficit ** 1.5) * 100.0
+
+        # Proximity multiplier (accounts within 90 days of renewal have higher conversion to actual churn)
+        if days_to_renewal <= 30:
+            proximity_mult = 1.35
+        elif days_to_renewal <= 90:
+            proximity_mult = 1.20
+        elif days_to_renewal <= 180:
+            proximity_mult = 1.0
+        else:
+            proximity_mult = 0.80
+
+        churn_prob_pct = min(100.0, max(1.0, base_probability * proximity_mult))
+        arr_at_risk = round((churn_prob_pct / 100.0) * annual_contract_value, 2)
+
+        return {
+            "health_score": round(health_score, 1),
+            "days_to_renewal": days_to_renewal,
+            "churn_probability_percentage": round(churn_prob_pct, 1),
+            "annual_contract_value": round(annual_contract_value, 2),
+            "weighted_arr_at_risk": arr_at_risk,
+            "requires_executive_intervention": churn_prob_pct >= 40.0 and days_to_renewal <= 90,
+        }
+
+    @staticmethod
+    def generate_retention_playbook(
+        health_score: float,
+        risk_factors: List[str],
+    ) -> Dict[str, Any]:
+        """
+        Generate targeted, prioritized remediation action steps based on identified risk factors.
+        """
+        remediation_steps = []
+        sla_hours = 24 if health_score < 50 else 72
+
+        for rf in risk_factors:
+            rf_lower = rf.lower()
+            if "utilization" in rf_lower or "adoption" in rf_lower:
+                remediation_steps.append({
+                    "action": "Deploy Product Specialist for feature enablement & admin training",
+                    "priority": "HIGH",
+                    "owner": "Customer Success Engineer",
+                })
+            elif "p1" in rf_lower or "ticket" in rf_lower or "bug" in rf_lower:
+                remediation_steps.append({
+                    "action": "Escalate support ticket to Engineering Lead for hotfix resolution",
+                    "priority": "URGENT",
+                    "owner": "Tier 3 Technical Support",
+                })
+            elif "sponsor" in rf_lower or "executive" in rf_lower:
+                remediation_steps.append({
+                    "action": "Initiate VP-to-VP outreach to identify new executive champion",
+                    "priority": "HIGH",
+                    "owner": "VP of Customer Success",
+                })
+            else:
+                remediation_steps.append({
+                    "action": f"Schedule proactive health assessment: '{rf}'",
+                    "priority": "MEDIUM",
+                    "owner": "Account Manager",
+                })
+
+        if not remediation_steps:
+            remediation_steps.append({
+                "action": "Maintain standard quarterly review cadence and check adoption metrics",
+                "priority": "LOW",
+                "owner": "Account Executive",
+            })
+
+        return {
+            "health_score": health_score,
+            "risk_factors_count": len(risk_factors),
+            "remediation_sla_hours": sla_hours,
+            "remediation_steps": remediation_steps,
+        }
