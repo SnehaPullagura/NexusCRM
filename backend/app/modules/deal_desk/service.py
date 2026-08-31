@@ -98,3 +98,75 @@ class DealDeskService:
 
         saved = await self.repo.save_request(req)
         return DealDeskRequestResponse.model_validate(saved)
+
+    @staticmethod
+    def evaluate_approval_routing(
+        discount_percentage: float,
+        contract_value: float,
+        gross_margin_percentage: float = 80.0,
+        has_non_standard_terms: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Evaluate Deal Desk Delegation of Authority (DoA) governance matrix:
+        - AUTO_APPROVED: Discount <= 10%, Margin >= 75%, Standard terms
+        - TIER_1_SALES_DIRECTOR: Discount <= 20%, Margin >= 70%
+        - TIER_2_VP_SALES_FINANCE: Discount <= 35%, Margin >= 55%, or non-standard terms
+        - TIER_3_EXECUTIVE_CFO_CEO: Discount > 35%, Contract >= $1M, or Margin < 55%
+        """
+        if discount_percentage > 35.0 or contract_value >= 1000000.0 or gross_margin_percentage < 55.0:
+            tier = "TIER_3_EXECUTIVE_CFO_CEO"
+            required_approvers = ["Chief Financial Officer (CFO)", "Chief Executive Officer (CEO)"]
+            sla_hours = 24
+            auto_approved = False
+        elif discount_percentage > 20.0 or gross_margin_percentage < 70.0 or has_non_standard_terms:
+            tier = "TIER_2_VP_SALES_FINANCE"
+            required_approvers = ["VP of Sales", "Finance Director"]
+            sla_hours = 48
+            auto_approved = False
+        elif discount_percentage > 10.0 or gross_margin_percentage < 75.0:
+            tier = "TIER_1_SALES_DIRECTOR"
+            required_approvers = ["Regional Sales Director"]
+            sla_hours = 24
+            auto_approved = False
+        else:
+            tier = "AUTO_APPROVED"
+            required_approvers = ["System Auto-Grant (Within DoA Threshold)"]
+            sla_hours = 0
+            auto_approved = True
+
+        return {
+            "delegation_tier": tier,
+            "auto_approved": auto_approved,
+            "required_approvers": required_approvers,
+            "turnaround_sla_hours": sla_hours,
+            "discount_percentage": discount_percentage,
+            "contract_value": contract_value,
+            "gross_margin_percentage": gross_margin_percentage,
+            "has_non_standard_terms": has_non_standard_terms,
+        }
+
+    @staticmethod
+    def calculate_margin_impact(
+        standard_list_price: float,
+        proposed_discount_percentage: float,
+        annual_delivery_cost: float,
+    ) -> Dict[str, Any]:
+        """
+        Calculate gross profit dollar contribution and resulting gross margin percentage.
+        """
+        discount_amount = round(standard_list_price * (proposed_discount_percentage / 100.0), 2)
+        net_contract_value = round(standard_list_price - discount_amount, 2)
+        gross_profit = round(net_contract_value - annual_delivery_cost, 2)
+        gross_margin_pct = (
+            round((gross_profit / net_contract_value) * 100.0, 2) if net_contract_value > 0 else 0.0
+        )
+
+        return {
+            "standard_list_price": standard_list_price,
+            "discount_amount": discount_amount,
+            "net_contract_value": net_contract_value,
+            "annual_delivery_cost": annual_delivery_cost,
+            "gross_profit_dollars": gross_profit,
+            "gross_margin_percentage": gross_margin_pct,
+            "is_profitable": gross_profit > 0,
+        }
